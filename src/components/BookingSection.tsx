@@ -160,8 +160,10 @@ export function BookingSection({ selectedService }: BookingSectionProps) {
             </div>
 
             <div className="mt-8 border-t border-gold/25 pt-5 text-xs text-gold-soft/85">
-              Personalised fittings for sarees, blouses, Chudidhars, salwar suits, suits, and
-              everyday alterations.
+              <p className="font-semibold text-gold-soft uppercase tracking-wider">
+                Serving Melbourne&apos;s West
+              </p>
+              <p className="mt-1 leading-relaxed">{STUDIO.servedSuburbs.join(' · ')}</p>
             </div>
           </div>
 
@@ -173,8 +175,8 @@ export function BookingSection({ selectedService }: BookingSectionProps) {
               Request a Fitting or Quote
             </h3>
             <p className="mt-2 text-sm text-ink-muted">
-              Send your details directly to our studio via WhatsApp, or use the email option after
-              submitting.
+              Send your details directly to our studio via WhatsApp (you can also attach garment
+              photos in WhatsApp), or use the email option after submitting.
             </p>
 
             {submitted ? (

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { STUDIO } from '../data/atelier';
 
 export function Footer() {
@@ -20,6 +21,14 @@ export function Footer() {
             Over 15 years of bespoke tailoring and alterations—specialising in Indian, Punjabi, and
             Pakistani attire alongside everyday wardrobe care.
           </p>
+          <button
+            type="button"
+            onClick={() => jumpTo('contact')}
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-maroon px-5 py-2.5 text-xs font-semibold tracking-wider text-gold-soft uppercase transition-colors hover:bg-gold hover:text-ink"
+          >
+            Book a Fitting
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
 
         <div>
@@ -36,18 +45,18 @@ export function Footer() {
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => jumpTo('process')} className="hover:text-ivory">
-                How It Works
+              <button type="button" onClick={() => jumpTo('gallery')} className="hover:text-ivory">
+                Gallery &amp; Reels
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => jumpTo('about')} className="hover:text-ivory">
-                About Us
+              <button type="button" onClick={() => jumpTo('reviews')} className="hover:text-ivory">
+                Google Reviews
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => jumpTo('contact')} className="hover:text-ivory">
-                Book an Appointment
+              <button type="button" onClick={() => jumpTo('faq')} className="hover:text-ivory">
+                FAQ
               </button>
             </li>
           </ul>

@@ -4,8 +4,10 @@ import { STUDIO } from '../data/atelier';
 
 const NAV_LINKS = [
   { id: 'services', label: 'Services' },
-  { id: 'process', label: 'How It Works' },
-  { id: 'about', label: 'About' },
+  { id: 'gallery', label: 'Gallery & Reels' },
+  { id: 'process', label: 'Process' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -18,8 +20,7 @@ export function Navbar() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const target = document.getElementById(sectionId);
-    target?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -33,7 +34,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => navigateTo('top')}
-            className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-maroon rounded-lg"
+            className="flex items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-maroon"
             aria-label="Back to top"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-maroon text-gold-soft shadow-sm">
@@ -57,25 +58,25 @@ export function Navbar() {
                 {STUDIO.brand}
               </span>
               <span className="block text-[11px] font-medium tracking-[0.18em] text-ink-muted uppercase">
-                Tarneit · Est. 15+ Yrs Craft
+                Tarneit · 15+ Yrs Craft
               </span>
             </span>
           </button>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 type="button"
                 onClick={() => navigateTo(link.id)}
-                className="text-xs font-semibold tracking-[0.14em] text-ink/80 uppercase transition-colors hover:text-maroon"
+                className="text-xs font-semibold tracking-[0.13em] text-ink/80 uppercase transition-colors hover:text-maroon"
               >
                 {link.label}
               </button>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <a
               href={STUDIO.phoneHref}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon hover:text-maroon-deep"
@@ -95,7 +96,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-cream text-ink md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-cream text-ink lg:hidden"
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
@@ -104,7 +105,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-gold/20 bg-cream px-4 py-4 md:hidden">
+          <div className="border-t border-gold/20 bg-cream px-4 py-4 lg:hidden">
             <div className="flex flex-col gap-2">
               {NAV_LINKS.map((link) => (
                 <button

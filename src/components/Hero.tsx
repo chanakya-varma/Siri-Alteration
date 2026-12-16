@@ -3,33 +3,33 @@ import { STUDIO } from '../data/atelier';
 
 interface HeroProps {
   heroImage: string;
+  accentImage: string;
   onBookClick: () => void;
   onExploreClick: () => void;
 }
 
-export function Hero({ heroImage, onBookClick, onExploreClick }: HeroProps) {
+export function Hero({ heroImage, accentImage, onBookClick, onExploreClick }: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <section className="relative overflow-hidden bg-ivory pt-8 pb-16 sm:pt-12 sm:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-cream px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-maroon uppercase">
             <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             Tarneit, Victoria · {STUDIO.experienceYears} Experience
           </div>
 
-          <h1 className="font-display mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-display mt-5 text-4xl leading-[1.06] font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
             Tailoring Crafted for{' '}
             <span className="italic font-normal text-maroon">Fit, Tradition</span> &amp; Everyday
             Ease.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            From delicate saree falls, custom blouses, Chudidhars, and Punjabi &amp; Pakistani
-            salwar suits to everyday trouser hems and bespoke dressmaking—each garment is pinned and
-            finished with over 15 years of hands-on care.
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted">
+            Indian, Punjabi &amp; Pakistani attire—saree falls, blouses, Chudidhars, and salwar
+            suits—alongside everyday hems, sleeves, and custom dressmaking.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={onBookClick}
@@ -47,40 +47,49 @@ export function Hero({ heroImage, onBookClick, onExploreClick }: HeroProps) {
             </button>
           </div>
 
-          <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-gold/25 pt-6 sm:grid-cols-3">
+          <dl className="mt-9 grid grid-cols-3 gap-4 border-t border-gold/25 pt-5">
             <div>
-              <dt className="text-[11px] font-semibold tracking-[0.16em] text-ink-muted uppercase">
+              <dt className="text-[10px] font-semibold tracking-[0.15em] text-ink-muted uppercase">
                 Specialty
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-ink">
-                Indian, Punjabi &amp; Pakistani Wear
+              <dd className="mt-1 text-xs font-semibold text-ink sm:text-sm">
+                Ethnic &amp; Bridal Wear
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-semibold tracking-[0.16em] text-ink-muted uppercase">
-                Everyday Studio
+              <dt className="text-[10px] font-semibold tracking-[0.15em] text-ink-muted uppercase">
+                Everyday
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-ink">
-                Pants, Sleeves, Waists &amp; Suits
+              <dd className="mt-1 text-xs font-semibold text-ink sm:text-sm">
+                Hems, Waists &amp; Suits
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-semibold tracking-[0.16em] text-ink-muted uppercase">
-                Personalised Care
+              <dt className="text-[10px] font-semibold tracking-[0.15em] text-ink-muted uppercase">
+                Fittings
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-ink">
-                One-on-One Fitting Consultations
+              <dd className="mt-1 text-xs font-semibold text-ink sm:text-sm">
+                1-on-1 Consultations
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
           <div className="relative overflow-hidden rounded-t-[9rem] rounded-b-3xl border border-gold/35 bg-ivory-deep shadow-lg">
             <img
               src={heroImage}
               alt="Siri Alterations Tarneit tailoring atelier table with silk fabrics and brass shears"
               className="aspect-[4/5] w-full object-cover"
+              loading="eager"
+            />
+          </div>
+
+          <div className="hidden overflow-hidden rounded-2xl border-2 border-cream bg-cream shadow-xl sm:absolute sm:top-8 sm:-right-4 sm:block sm:w-36">
+            <img
+              src={accentImage}
+              alt="Maroon and gold zari silk saree and custom blouse detail"
+              className="aspect-square w-full object-cover"
               loading="eager"
             />
           </div>
